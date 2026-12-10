@@ -24,7 +24,10 @@ pages = {
         st.Page("views/kesimpulan.py", title="Kesimpulan & Saran", icon=":material/task_alt:"),
     ],
 }
-pg = st.navigation(pages)
-st.sidebar.divider()
-st.sidebar.caption("Tugas Machine Learning - Kelompok 8 - Teknik Informatika, Universitas Pamulang")
+st.markdown("""
+<style>
+section[data-testid="stSidebar"] * { color: #E6EEF8 !important; }
+</style>
+""", unsafe_allow_html=True)
+st.sidebar.caption("Teknik Informatika, Universitas Pamulang")
 pg.run()
