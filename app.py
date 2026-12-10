@@ -49,6 +49,7 @@ section[data-testid="stSidebar"] [data-testid="stSidebarNav"] a[aria-current="pa
     background-size: 200% 200%;
     box-shadow: 0 10px 28px rgba(31, 111, 235, .28);
     animation: shiftGradient 10s ease-in-out infinite;
+    text-align: center;
 }
 [data-testid="stHeading"] h1,
 [data-testid="stHeading"] h1 *,
@@ -78,13 +79,14 @@ section[data-testid="stSidebar"] [data-testid="stSidebarNav"] a[aria-current="pa
 .page-banner {
     position: relative;
     overflow: hidden;
-    padding: 1.4rem 1.7rem 1.5rem;
+    padding: 1.5rem 1.7rem 1.6rem;
     border-radius: 18px;
     background: linear-gradient(120deg, #0A2A6B 0%, #1F6FEB 55%, #3FA0FF 100%);
     background-size: 200% 200%;
     box-shadow: 0 10px 28px rgba(31, 111, 235, .28);
     animation: shiftGradient 10s ease-in-out infinite;
     margin-bottom: 1rem;
+    text-align: center;
 }
 .page-banner::before {
     content: "";
@@ -99,8 +101,8 @@ section[data-testid="stSidebar"] [data-testid="stSidebarNav"] a[aria-current="pa
 }
 .page-banner .pb-chip {
     display: inline-block;
-    padding: .18rem .8rem;
-    margin-bottom: .55rem;
+    padding: .2rem .9rem;
+    margin-bottom: .6rem;
     font-size: .78rem;
     font-weight: 600;
     letter-spacing: .4px;
@@ -115,9 +117,11 @@ section[data-testid="stSidebar"] [data-testid="stSidebarNav"] a[aria-current="pa
     letter-spacing: -0.5px;
     line-height: 1.15;
     color: #FFFFFF;
+    margin: 0 auto;
 }
 .page-banner .pb-sub {
-    margin-top: .45rem;
+    margin: .5rem auto 0;
+    max-width: 680px;
     font-size: .96rem;
     line-height: 1.5;
     color: rgba(255, 255, 255, 0.9);
