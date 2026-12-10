@@ -6,7 +6,7 @@ import streamlit as st
 from core import inject_css
 
 st.set_page_config(
-    page_title="Analisis & Prediksi Customer Churn Telco",
+    page_title="Prediksi Customer Churn Telco",
     layout="centered",
     initial_sidebar_state="expanded",
     menu_items={
@@ -84,6 +84,7 @@ section[data-testid="stSidebar"] [data-testid="stSidebarNav"] a[aria-current="pa
     background-size: 200% 200%;
     box-shadow: 0 10px 28px rgba(31, 111, 235, .28);
     animation: shiftGradient 10s ease-in-out infinite;
+    margin-bottom: 1rem;
 }
 .page-banner::before {
     content: "";
@@ -115,8 +116,19 @@ section[data-testid="stSidebar"] [data-testid="stSidebarNav"] a[aria-current="pa
     line-height: 1.15;
     color: #FFFFFF;
 }
-/* Sembunyikan judul bawaan halaman yang tepat di bawah banner (agar tidak dobel) */
+.page-banner .pb-sub {
+    margin-top: .45rem;
+    font-size: .96rem;
+    line-height: 1.5;
+    color: rgba(255, 255, 255, 0.9);
+}
+
+/* Sembunyikan judul & st.caption bawaan halaman yang tepat di bawah banner (agar tidak dobel) */
 [data-testid="stElementContainer"]:has(.page-banner) + [data-testid="stElementContainer"]:has(h1):not(:has(p)) {
+    display: none;
+}
+[data-testid="stElementContainer"]:has(.page-banner) + [data-testid="stElementContainer"]:has(h1):not(:has(p)) + [data-testid="stElementContainer"]:has([data-testid="stCaptionContainer"]),
+[data-testid="stElementContainer"]:has(.page-banner) + [data-testid="stElementContainer"]:has([data-testid="stCaptionContainer"]) {
     display: none;
 }
 
@@ -270,12 +282,27 @@ pg = st.navigation(pages)
 # ---------- Banner judul otomatis untuk setiap halaman ----------
 # Dibuat dari nama halaman di st.Page, sehingga seragam di semua halaman.
 _group_of = {p.title: grup for grup, daftar in pages.items() for p in daftar}
+_sub_of = {
+    "Tentang Dataset": "IBM Telco Customer Churn - data pelanggan telekomunikasi di California, Amerika Serikat",
+    "Eksplorasi Data (EDA)": "Analisis pola churn berdasarkan demografi, layanan, dan kontrak pelanggan",
+    "Preprocessing": "Pembersihan data, penanganan missing value, encoding, dan penyeimbangan kelas (SMOTE)",
+    "Reduksi Dimensi (PCA)": "Pemadatan dimensi fitur menggunakan Principal Component Analysis",
+    "Modelling & Evaluasi": "Pelatihan, tuning hyperparameter, dan perbandingan performa lima algoritma klasifikasi",
+    "Prediksi Satu Pelanggan": "Simulasi prediksi risiko churn untuk satu profil pelanggan secara langsung",
+    "Prediksi Massal (CSV)": "Unggah file CSV untuk memprediksi risiko churn banyak pelanggan sekaligus",
+    "Kalkulator Untung-Rugi": "Simulasi dampak finansial dan ROI dari strategi retensi pelanggan",
+    "Kesimpulan & Saran": "Ringkasan temuan utama, keterbatasan model, dan rekomendasi bisnis",
+}
+
 if pg.title != "Beranda":
+    sub_text = _sub_of.get(pg.title, "")
+    sub_html = f'<div class="pb-sub">{html.escape(sub_text)}</div>' if sub_text else ""
     st.markdown(
         f"""
 <div class="page-banner">
   <span class="pb-chip">{html.escape(_group_of.get(pg.title, ""))}</span>
   <div class="pb-title">{html.escape(pg.title)}</div>
+  {sub_html}
 </div>
 """,
         unsafe_allow_html=True,
