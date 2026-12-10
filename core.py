@@ -10,7 +10,7 @@ from train_model import DATA_PATH, MODEL_PATH, TARGET, load_data
 ANGGOTA = [("Reskita Delya Rumaday", "241011402496"),
            ("Feni Iza Tulnisa", "241011400626"),
            ("Ifat Mardyah", "241011400632")]
-DOSEN = "Farizi Ilham, M.Kom."
+DOSEN = "FARIZI ILHAM S.Kom., M.Kom."
 COLORS = {"Yes": "#0B1F3A", "No": "#35C6F4"}  # Churn = Midnight Blue, Tidak churn = Cyan
 
 # ------------------------------------------------------------------ TEMA GRAFIK (Plotly)
