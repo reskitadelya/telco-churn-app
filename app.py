@@ -5,7 +5,6 @@ from core import inject_css
 
 st.set_page_config(
     page_title="Analisis & Prediksi Customer Churn Telco",
-    page_icon="📉",
     layout="centered",
     initial_sidebar_state="expanded",
     menu_items={
@@ -34,14 +33,15 @@ section[data-testid="stSidebar"] [data-testid="stSidebarNav"] a[aria-current="pa
 }
 
 /* ===== Judul halaman: tebal navy + garis aksen biru (seperti "Tentang Dataset") ===== */
-[data-testid="stHeading"] h1 {
-    font-weight: 800;
-    color: #12263F;
+[data-testid="stHeading"] h1,
+[data-testid="stMarkdownContainer"] > h1 {
+    font-weight: 800 !important;
+    color: #12263F !important;
     letter-spacing: -0.5px;
-    padding-bottom: 0;
     margin-bottom: .6rem;
 }
-[data-testid="stHeading"] h1::after {
+[data-testid="stHeading"] h1::after,
+[data-testid="stMarkdownContainer"] > h1::after {
     content: "";
     display: block;
     width: 56px;
@@ -51,18 +51,38 @@ section[data-testid="stSidebar"] [data-testid="stSidebarNav"] a[aria-current="pa
     background: linear-gradient(90deg, #1F6FEB, #5AA9FF);
     animation: barGrow .8s cubic-bezier(.2, .8, .2, 1) both;
 }
-/* Sub-judul (Kamus Data, Tujuan Website, dst.) seragam */
+
+/* Sub-judul (Kamus Data, Tujuan Website, dst.): tebal navy + garis biru pendek.
+   Mencakup st.header / st.subheader maupun st.markdown("## ...") */
 [data-testid="stHeading"] h2,
-[data-testid="stHeading"] h3 {
-    font-weight: 700;
-    color: #12263F;
+[data-testid="stHeading"] h3,
+[data-testid="stMarkdownContainer"] > h2,
+[data-testid="stMarkdownContainer"] > h3 {
+    font-weight: 700 !important;
+    color: #12263F !important;
     text-transform: none !important;
     letter-spacing: -0.2px;
 }
-[data-testid="stHeading"] h2 {
-    padding-left: .7rem;
-    border-left: 4px solid #1F6FEB;
-    line-height: 1.25;
+[data-testid="stHeading"] h2::after,
+[data-testid="stMarkdownContainer"] > h2::after {
+    content: "";
+    display: block;
+    width: 40px;
+    height: 3px;
+    margin-top: .45rem;
+    border-radius: 3px;
+    background: linear-gradient(90deg, #1F6FEB, #5AA9FF);
+    animation: barGrow40 .8s cubic-bezier(.2, .8, .2, 1) both;
+}
+[data-testid="stHeading"] h3::after,
+[data-testid="stMarkdownContainer"] > h3::after {
+    content: "";
+    display: block;
+    width: 28px;
+    height: 3px;
+    margin-top: .35rem;
+    border-radius: 3px;
+    background: #5AA9FF;
 }
 .block-container { padding-top: 2.2rem; padding-bottom: 3rem; }
 
@@ -74,6 +94,10 @@ section[data-testid="stSidebar"] [data-testid="stSidebarNav"] a[aria-current="pa
 @keyframes barGrow {
     from { width: 0; }
     to   { width: 56px; }
+}
+@keyframes barGrow40 {
+    from { width: 0; }
+    to   { width: 40px; }
 }
 @keyframes popIn {
     from { opacity: 0; transform: scale(.96); }
@@ -170,7 +194,6 @@ pg = st.navigation(pages)
 # ---------- Sidebar: identitas ----------
 with st.sidebar:
     st.divider()
-    st.markdown("**📉 Telco Churn Analytics**")
     st.caption("Tugas Machine Learning")
     st.caption("Kelompok 8 · Teknik Informatika")
     st.caption("Universitas Pamulang")
