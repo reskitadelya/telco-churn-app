@@ -60,7 +60,6 @@ st.markdown(f"""
   <div class="hero-title">Prediksi Customer Churn Telco</div>
   <div class="hero-sub">Telco Customer Churn: pelanggan bertahan vs berhenti berlangganan.</div>
   <div class="hero-tech">
-    <span>Python</span><span>scikit-learn</span><span>SMOTE</span><span>PCA</span><span>Streamlit</span>
   </div>
   <div class="hero-caption">Implementasi Machine Learning berbasis web dengan Streamlit</div>
 </div>
