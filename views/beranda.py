@@ -51,7 +51,6 @@ st.markdown(f"""
 <span class="hero-pill">Kelompok 8</span>
 </div>
 <div class="hero-title">Prediksi Customer Churn Telco</div>
-<div class="hero-sub">Eksplorasi data, 10 masalah kritis EDA, PCA, dan perbandingan lima algoritma pada dataset
 Telco Customer Churn: pelanggan bertahan vs berhenti berlangganan.</div>
 <div class="hero-tech"><span>Python</span><span>scikit-learn</span><span>SMOTE</span><span>PCA</span><span>Streamlit</span></div>
 </div>
