@@ -250,7 +250,6 @@ pages = {
     "Pengantar": [
         st.Page("views/beranda.py", title="Beranda", icon=":material/home:", default=True),
         st.Page("views/dataset.py", title="Tentang Dataset", icon=":material/database:"),
-        <div class="page-sub">IBM Telco Customer Churn - data pelanggan telekomunikasi di California, Amerika Serikat</div>
         st.Page("views/eda.py", title="Eksplorasi Data (EDA)", icon=":material/bar_chart:"),
     ],
     "Pengolahan & Model": [
