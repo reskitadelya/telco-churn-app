@@ -1,4 +1,6 @@
 """app.py - titik masuk & navigasi. Jalankan: streamlit run app.py"""
+import html
+
 import streamlit as st
 
 from core import inject_css
@@ -33,23 +35,89 @@ section[data-testid="stSidebar"] [data-testid="stSidebarNav"] a[aria-current="pa
 }
 
 /* ===== Judul halaman: tebal navy + garis aksen biru (seperti "Tentang Dataset") ===== */
+/* Judul halaman = banner gradien biru (sama gayanya dengan banner Beranda) */
 [data-testid="stHeading"] h1,
 [data-testid="stMarkdownContainer"] > h1 {
+    position: relative;
+    overflow: hidden;
     font-weight: 800 !important;
-    color: #12263F !important;
     letter-spacing: -0.5px;
-    margin-bottom: .6rem;
+    padding: 1.3rem 1.6rem !important;
+    margin: 0 0 1.2rem 0 !important;
+    border-radius: 18px;
+    background: linear-gradient(120deg, #0A2A6B 0%, #1F6FEB 55%, #3FA0FF 100%);
+    background-size: 200% 200%;
+    box-shadow: 0 10px 28px rgba(31, 111, 235, .28);
+    animation: shiftGradient 10s ease-in-out infinite;
+}
+[data-testid="stHeading"] h1,
+[data-testid="stHeading"] h1 *,
+[data-testid="stMarkdownContainer"] > h1,
+[data-testid="stMarkdownContainer"] > h1 * {
+    color: #FFFFFF !important;
+}
+/* Hiasan lingkaran transparan di sisi kanan banner */
+[data-testid="stHeading"] h1::before,
+[data-testid="stMarkdownContainer"] > h1::before {
+    content: "";
+    position: absolute;
+    right: -50px;
+    top: -60px;
+    width: 220px;
+    height: 220px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(255,255,255,.28), rgba(255,255,255,0) 70%);
+    pointer-events: none;
 }
 [data-testid="stHeading"] h1::after,
 [data-testid="stMarkdownContainer"] > h1::after {
+    content: none;
+}
+
+/* ===== Banner judul otomatis (dibuat dari app.py untuk semua halaman) ===== */
+.page-banner {
+    position: relative;
+    overflow: hidden;
+    padding: 1.4rem 1.7rem 1.5rem;
+    border-radius: 18px;
+    background: linear-gradient(120deg, #0A2A6B 0%, #1F6FEB 55%, #3FA0FF 100%);
+    background-size: 200% 200%;
+    box-shadow: 0 10px 28px rgba(31, 111, 235, .28);
+    animation: shiftGradient 10s ease-in-out infinite;
+}
+.page-banner::before {
     content: "";
-    display: block;
-    width: 56px;
-    height: 4px;
-    margin-top: .55rem;
-    border-radius: 4px;
-    background: linear-gradient(90deg, #1F6FEB, #5AA9FF);
-    animation: barGrow .8s cubic-bezier(.2, .8, .2, 1) both;
+    position: absolute;
+    right: -50px;
+    top: -60px;
+    width: 230px;
+    height: 230px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(255,255,255,.28), rgba(255,255,255,0) 70%);
+    pointer-events: none;
+}
+.page-banner .pb-chip {
+    display: inline-block;
+    padding: .18rem .8rem;
+    margin-bottom: .55rem;
+    font-size: .78rem;
+    font-weight: 600;
+    letter-spacing: .4px;
+    color: #E6EEF8;
+    border: 1px solid rgba(255,255,255,.45);
+    border-radius: 999px;
+    background: rgba(255,255,255,.12);
+}
+.page-banner .pb-title {
+    font-size: 2.1rem;
+    font-weight: 800;
+    letter-spacing: -0.5px;
+    line-height: 1.15;
+    color: #FFFFFF;
+}
+/* Sembunyikan judul bawaan halaman yang tepat di bawah banner (agar tidak dobel) */
+[data-testid="stElementContainer"]:has(.page-banner) + [data-testid="stElementContainer"]:has(h1):not(:has(p)) {
+    display: none;
 }
 
 /* Sub-judul (Kamus Data, Tujuan Website, dst.): tebal navy + garis biru pendek.
@@ -63,16 +131,19 @@ section[data-testid="stSidebar"] [data-testid="stSidebarNav"] a[aria-current="pa
     text-transform: none !important;
     letter-spacing: -0.2px;
 }
+/* Sub-judul h2 = strip latar biru muda dengan aksen biru di kiri */
+[data-testid="stHeading"] h2,
+[data-testid="stMarkdownContainer"] > h2 {
+    background: linear-gradient(90deg, #E3EEFF 0%, #F5F9FF 100%);
+    border-left: 5px solid #1F6FEB;
+    border-radius: 12px;
+    padding: .65rem 1rem !important;
+    margin-top: 1.6rem !important;
+    line-height: 1.25;
+}
 [data-testid="stHeading"] h2::after,
 [data-testid="stMarkdownContainer"] > h2::after {
-    content: "";
-    display: block;
-    width: 40px;
-    height: 3px;
-    margin-top: .45rem;
-    border-radius: 3px;
-    background: linear-gradient(90deg, #1F6FEB, #5AA9FF);
-    animation: barGrow40 .8s cubic-bezier(.2, .8, .2, 1) both;
+    content: none;
 }
 [data-testid="stHeading"] h3::after,
 [data-testid="stMarkdownContainer"] > h3::after {
@@ -94,6 +165,11 @@ section[data-testid="stSidebar"] [data-testid="stSidebarNav"] a[aria-current="pa
 @keyframes barGrow {
     from { width: 0; }
     to   { width: 56px; }
+}
+@keyframes shiftGradient {
+    0%   { background-position: 0% 50%; }
+    50%  { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
 }
 @keyframes barGrow40 {
     from { width: 0; }
@@ -191,9 +267,24 @@ pages = {
 
 pg = st.navigation(pages)
 
+# ---------- Banner judul otomatis untuk setiap halaman ----------
+# Dibuat dari nama halaman di st.Page, sehingga seragam di semua halaman.
+_group_of = {p.title: grup for grup, daftar in pages.items() for p in daftar}
+if pg.title != "Beranda":
+    st.markdown(
+        f"""
+<div class="page-banner">
+  <span class="pb-chip">{html.escape(_group_of.get(pg.title, ""))}</span>
+  <div class="pb-title">{html.escape(pg.title)}</div>
+</div>
+""",
+        unsafe_allow_html=True,
+    )
+
 # ---------- Sidebar: identitas ----------
 with st.sidebar:
     st.divider()
+    st.markdown("**Telco Churn Analytics**")
     st.caption("Tugas Machine Learning")
     st.caption("Kelompok 8 · Teknik Informatika")
     st.caption("Universitas Pamulang")
