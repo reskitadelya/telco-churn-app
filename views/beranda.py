@@ -50,7 +50,7 @@ st.markdown(f"""
 <span class="hero-pill">Kelas {KELAS}</span>
 <span class="hero-pill">Kelompok 8</span>
 </div>
-<div class="hero-title">Analisis &amp; Prediksi Customer Churn Telco</div>
+<div class="hero-title">Prediksi Customer Churn Telco</div>
 <div class="hero-sub">Eksplorasi data, 10 masalah kritis EDA, PCA, dan perbandingan lima algoritma pada dataset
 Telco Customer Churn: pelanggan bertahan vs berhenti berlangganan.</div>
 <div class="hero-tech"><span>Python</span><span>scikit-learn</span><span>SMOTE</span><span>PCA</span><span>Streamlit</span></div>
@@ -68,11 +68,14 @@ st.markdown(
     "dan interaktif, website ini memberikan gambaran penerapan *machine learning* dalam "
     "menganalisis dan memprediksi *customer churn*."
 )
-st.markdown("**Tujuan proyek**")
+st.subheader("**TUJUAN WEBSSITE**")
 st.markdown(
-    f"- Mengidentifikasi faktor yang paling memengaruhi keputusan pelanggan untuk berhenti.\n"
-    f"- Membangun model yang andal meski hanya **{churn_rate:.1%}** pelanggan yang churn.\n"
-    f"- Menyediakan alat prediksi untuk satu pelanggan maupun banyak pelanggan sekaligus (CSV).")
+    f"- **Analisis:** mengidentifikasi faktor yang paling memengaruhi keputusan pelanggan untuk berhenti, "
+    f"melalui eksplorasi data dan 10 masalah kritis EDA.\n"
+    f"- **Prediksi:** membangun model yang andal meski hanya **{churn_rate:.1%}** pelanggan yang churn.\n"
+    f"- **Penerapan:** menyediakan alat prediksi untuk satu pelanggan maupun banyak pelanggan sekaligus (CSV), "
+    f"serta kalkulator untung-rugi untuk keputusan retensi.")
+
 
 best = art["best_model"] if art else "-"
 auc = f"{art['results'][best]['tuned']['roc_auc']:.3f}" if art else "-"
@@ -85,9 +88,9 @@ c4.metric("ROC-AUC model terbaik", auc)
 st.divider()
 
 # ---------------------------------------------------------------------------
-# TAHAPAN ANALISIS (dilengkapi menjadi 8 tahap, ditata 4 kolom x 2 baris)
+# CARA KERJA WEBSITE (dilengkapi menjadi 8 tahap, ditata 4 kolom x 2 baris)
 # ---------------------------------------------------------------------------
-st.subheader("Tahapan Analisis")
+st.subheader("CARA KERJA WEBSITE")
 n_cols = art["prep_info"]["n_cols_total"] if art else df.shape[1] - 1
 pca_text = "Reduksi dimensi dengan PCA."
 if art:
