@@ -5,11 +5,58 @@ from core import ANGGOTA, DOSEN, card, get_art, get_df
 df, art = get_df(), get_art()
 churn_rate = (df["Churn"] == "Yes").mean()
 
-st.title("Analisis & Prediksi Customer Churn Telco")
+# ---------------------------------------------------------------------------
+# HERO BANNER (identitas mata kuliah bisa diubah di sini)
+# ---------------------------------------------------------------------------
+MATA_KULIAH = "Machine Learning"
+KELAS = "05TPLP016"
+
+st.markdown(f"""
+<style>
+.hero-churn {{
+  position: relative; overflow: hidden; border-radius: 22px; padding: 30px 40px 34px;
+  background: linear-gradient(120deg, #0B1F3A 0%, #1243A8 48%, #1677FF 78%, #35C6F4 100%);
+  box-shadow: 0 18px 44px rgba(22, 119, 255, .28); margin-bottom: 8px;
+}}
+.hero-churn::before {{
+  content: ""; position: absolute; right: -70px; top: -90px; width: 330px; height: 330px;
+  border-radius: 50%; border: 38px solid rgba(255, 255, 255, .09);
+}}
+.hero-churn::after {{
+  content: ""; position: absolute; right: 120px; bottom: -110px; width: 220px; height: 220px;
+  border-radius: 50%; background: rgba(53, 198, 244, .22);
+}}
+.hero-churn > * {{ position: relative; z-index: 1; }}
+.hero-meta {{ display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 22px; }}
+.hero-pill {{
+  background: rgba(255, 255, 255, .14); border: 1px solid rgba(255, 255, 255, .28);
+  color: #fff; padding: 5px 14px; border-radius: 999px; font-size: .82rem; font-weight: 600;
+}}
+.hero-title {{
+  color: #fff; font-weight: 800; font-size: 2.55rem; line-height: 1.15;
+  letter-spacing: -.01em; margin: 0 0 12px; max-width: 760px;
+}}
+.hero-sub {{ color: rgba(255, 255, 255, .88); font-size: 1.02rem; line-height: 1.55; max-width: 720px; margin: 0 0 18px; }}
+.hero-tech {{ display: flex; flex-wrap: wrap; gap: 8px; }}
+.hero-tech span {{
+  background: rgba(11, 31, 58, .55); color: #BFE9FB; padding: 4px 12px;
+  border-radius: 8px; font-size: .8rem; font-weight: 600;
+}}
+@media (max-width: 640px) {{ .hero-churn {{ padding: 22px 22px 26px; }} .hero-title {{ font-size: 1.8rem; }} }}
+</style>
+<div class="hero-churn">
+<div class="hero-meta">
+<span class="hero-pill">Mata Kuliah: {MATA_KULIAH}</span>
+<span class="hero-pill">Kelas {KELAS}</span>
+<span class="hero-pill">Kelompok 8</span>
+</div>
+<div class="hero-title">Analisis &amp; Prediksi Customer Churn Telco</div>
+<div class="hero-sub">Eksplorasi data, 10 masalah kritis EDA, PCA, dan perbandingan lima algoritma pada dataset
+Telco Customer Churn: pelanggan bertahan vs berhenti berlangganan.</div>
+<div class="hero-tech"><span>Python</span><span>scikit-learn</span><span>SMOTE</span><span>PCA</span><span>Streamlit</span></div>
+</div>
+""", unsafe_allow_html=True)
 st.caption("Implementasi Machine Learning berbasis web dengan Streamlit")
-st.markdown('<div class="chips"><span class="chip">Python</span><span class="chip">scikit-learn</span>'
-            '<span class="chip">SMOTE</span><span class="chip">PCA</span><span class="chip">Streamlit</span></div>',
-            unsafe_allow_html=True)
 st.markdown(
     "Website ini menyajikan seluruh tahapan proyek analisis dan prediksi pelanggan yang "
     "berpotensi berhenti berlangganan (*customer churn*) menggunakan dataset *Telco Customer "
