@@ -36,6 +36,10 @@ c3.metric("Model terbaik (F1)", best)
 c4.metric("ROC-AUC model terbaik", auc)
 
 st.divider()
+
+# ---------------------------------------------------------------------------
+# TAHAPAN ANALISIS (dilengkapi menjadi 8 tahap, ditata 4 kolom x 2 baris)
+# ---------------------------------------------------------------------------
 st.subheader("Tahapan Analisis")
 n_cols = art["prep_info"]["n_cols_total"] if art else df.shape[1] - 1
 pca_text = "Reduksi dimensi dengan PCA."
@@ -43,15 +47,28 @@ if art:
     p = art["pca_info"]
     pca_text = (f"{p['n_features']} fitur dipadatkan menjadi {p['k']} komponen "
                 f"(selisih F1 vs tanpa PCA: {p['delta_f1_best']:+.3f}).")
-cols = st.columns(4)
+
 steps = [
-    ("1. Dataset", f"Karakteristik data: {len(df):,} baris, {n_cols} kolom, klasifikasi biner."),
-    ("2. EDA & Preprocessing", "Menangani data hilang, data leakage, ketidakseimbangan kelas, dan encoding."),
-    ("3. Reduksi PCA", pca_text),
-    ("4. Modelling", "Lima algoritma dibandingkan, di-tuning, lalu dipakai untuk prediksi."),
+    ("1. Dataset",
+     f"Profil data Telco: {len(df):,} baris, {n_cols} kolom, klasifikasi biner (churn Yes/No)."),
+    ("2. EDA",
+     "Pola churn tiap kelompok pelanggan dan 10 masalah kritis EDA beserta mitigasinya."),
+    ("3. Preprocessing",
+     "Menangani data hilang, data leakage, ketidakseimbangan kelas (SMOTE), dan encoding."),
+    ("4. Reduksi PCA", pca_text),
+    ("5. Modelling & Evaluasi",
+     f"Lima algoritma dibandingkan dan di-tuning. Model terbaik: {best} (ROC-AUC {auc})."),
+    ("6. Prediksi",
+     "Coba model untuk satu pelanggan atau banyak pelanggan sekaligus dari file CSV."),
+    ("7. Kalkulator Untung-Rugi",
+     "Menghitung dampak finansial dari keputusan retensi berdasarkan hasil prediksi."),
+    ("8. Kesimpulan & Saran",
+     "Temuan utama, keterbatasan, dan saran pengembangan lanjutan."),
 ]
-for col, (t, b) in zip(cols, steps):
-    col.markdown(card(t, b), unsafe_allow_html=True)
+for i in range(0, len(steps), 4):
+    cols = st.columns(4)
+    for col, (t, b) in zip(cols, steps[i:i + 4]):
+        col.markdown(card(t, b), unsafe_allow_html=True)
 
 st.markdown("**Mulai dari sini**")
 l1, l2, l3 = st.columns(3)
